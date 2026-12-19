@@ -426,3 +426,32 @@ Collaborator: よつぎnん / @yotsugin.bsky.social
 - [x] **[D-3] PLATFORM_MATRIX.md 更新** — Windows 列を ✅ に変更
 - [x] **[D-4] Web 版プロフィールを開くボタン** — `ProfileHeader.tsx` の右上（「…」メニューの左）に `open_in_new` ボタンを追加。自分のプロフィールでも表示。`https://bsky.app/profile/{handle}`（`handle.invalid` は DID）を `openUrl` で開く。`profile.openInWeb` を 11 言語に追加。PLATFORM_MATRIX に行を追加
 - [ ] **iOS / Android / Catalyst 後追い確認** — プロフィールリンク表示・Web 版プロフィールを開くボタンの実装状況を各リポジトリで確認（`parity` ラベル）
+
+## 公式 social-app v1.139.1 との乖離確認（2026-12-20）
+
+> 背景: 公式 social-app v1.131.0〜v1.139.1 のリリースノート・主要 PR と Desktop のソースを照合し、乖離を棚卸しした。実装する項目、時期を待つ項目、実装しない項目を以下に記録する。
+
+### 実装する（作り方は承認待ち）
+
+- [ ] **[D-1] プロフィールの代名詞表示** — `getProfile` の `pronouns`（最大 20 書記素）を、プロフィールのハンドル横・返信作成欄の返信先・DM ヘッダーに表示。ブロック中とぼかし対象では非表示。表示のみ（プロフィール編集は公式 Web 版）
+- [ ] **[D-2] ハッシュタグメニュー** — ハッシュタグの右クリックメニューに「このタグで投稿」「タグをコピー」を追加
+- [ ] **[D-3] チャット一覧の検索 + クイックリアクション変更** — 会話一覧に検索欄を新設（相手の名前・ハンドル、グループ名で絞り込み）。クイックリアクションの 😢 を 😭 に変更（公式の既定に合わせる）
+- [ ] **[D-4] 引用一覧の並び替え** — 引用一覧に「人気順 / 新着順」タブを追加し、`getQuotes` に `sort`（`top` / `latest`）を渡す
+- [ ] **[D-5] 動画の長さの事前検査** — 10 分を超える動画を選んだ時点でエラーを表示（現状は 300MB の検査のみ）
+- [ ] **[D-6] 投稿を画像として保存・コピー** — 投稿メニューに追加。Canvas で投稿カードを PNG に描画（依存の追加なし）。公式の Instagram ストーリー連携と背景画像は対象外
+
+### 時期を待って実装する
+
+- [ ] **[D-7] 投稿の編集 + 編集済み表示・編集履歴** — 公式ではベータ機能（`post_editing:enable`、social-app PR #12551）。公式の正式公開後に実装する。方式は PDS の `putRecord`（`swapRecord`）+ `getPosts` での受理確認、表示は `postView.editedAt` と `getPostVersions`
+- [ ] **[D-8] 通知タブ分割（通知 v2）+ 投稿アラート購読（プロフィールのベル）** — 公式が使う `app.bsky.notification.getGroupedNotifications` は lexicon に「UNSTABLE - DO NOT USE THIS ENDPOINT」と明記されている。この注記が外れてから、`putActivitySubscription` によるベルと合わせて実装する。「Web 版設定の反映対応（2026-10-15）」の [D-4]（`subscribed-post` 通知の表示対応）はこの項目と合わせて扱う
+
+### 実装しない（公式 Web 版で確認する）
+
+- モデレーション受信箱（`tools.ozone.inbox.*`。通報の状況、運営からの通知、異議申し立て）
+- 知り合いのいいね表示（`viewer.knownLikers`）
+
+### 確認の結果、対応不要
+
+- 検索履歴の一括消去 — `SearchView` の `clearAll` で実装済み
+
+- [x] **[D-9] PLATFORM_MATRIX.md 更新** — [D-7] [D-8] を実装予定（Windows ⬜）、実装しない 2 件を Windows N/A として追加

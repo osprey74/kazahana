@@ -1,6 +1,7 @@
 # kazahana Platform Feature Matrix
 
-> **Last updated:** 2026-11-05 (Desktop — 「プロフィールリンク（`app.bsky.actor.link`）」⬜→✅（表示のみ）。差異サマリーの「Desktop 未実装」から削除。「6. プロフィール」に「Web 版プロフィールを開く（bsky.app）」を追加（Desktop ✅、iOS / Catalyst / Android ❓）)
+> **Last updated:** 2026-12-20 (公式 social-app v1.139.1 との乖離確認 — 実装予定として「編集済み表示・編集履歴」「投稿の編集」「通知タブ分割（通知 v2）」「投稿アラート購読（プロフィールのベル）」を追加（Desktop ⬜、iOS / Catalyst / Android ❓）。Desktop では実装しない項目として「知り合いのいいね表示」「モデレーション受信箱」を追加（Desktop N/A、公式 Web 版で確認する方針）)
+> **Previously:** 2026-11-05 (Desktop — 「プロフィールリンク（`app.bsky.actor.link`）」⬜→✅（表示のみ）。差異サマリーの「Desktop 未実装」から削除。「6. プロフィール」に「Web 版プロフィールを開く（bsky.app）」を追加（Desktop ✅、iOS / Catalyst / Android ❓）)
 > **Previously:** 2026-11-05 (公式 social-app v1.138.0 の「プロフィールリンク（`app.bsky.actor.link`）」を「6. プロフィール」に追加。Desktop ⬜、iOS / Catalyst / Android ❓)
 > **Previously:** 2026-10-26 (iOS/Catalyst v3.9.1・v3.9.2 公開 — 「リストフィード表示」「リプライ」「グループシステムメッセージ表示」「ディープリンク（profile/post/hashtag）」の備考に v3.9.1・v3.9.2 の不具合修正を追記。ステータス変更なし)
 > **Previously:** 2026-10-20 (Desktop — 「Desktop 固有」に「Windows ハイコントラストモード（強制カラー）対応」を追加。選択状態を `aria-pressed` / `aria-current` で明示し、強制カラー時にシステム色で描画)
@@ -95,6 +96,8 @@
 | VIA（投稿元アプリ）表示 | ✅ | ✅ | ✅ | ✅ | |
 | 翻訳ボタン（Google翻訳） | ✅ | ✅ | ✅ | ✅ | |
 | 通知からのポスト表示（画像/動画/リンクカード） | ✅ | ✅ | ✅ | ✅ | |
+| 編集済み表示・編集履歴（`postView.editedAt` / `getPostVersions`） | ⬜ | ❓ | ❓ | ❓ | **実装予定（公式の正式公開後）。** 公式 social-app v1.139.1 ではベータ機能（social-app PR #12551）。編集された投稿に鉛筆アイコンを表示し、`app.bsky.feed.getPostVersions` で編集履歴を表示する。「3. 投稿アクション」の「投稿の編集」と合わせて実装する。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 知り合いのいいね表示（`viewer.knownLikers`） | N/A | ❓ | ❓ | ❓ | 公式ではゲート付き（social-app PR #11595）。**Desktop では実装しない**（2026-12-20 決定。公式 Web 版で確認する）。iOS / Catalyst / Android は各リポジトリで要確認 |
 
 ---
 
@@ -107,6 +110,7 @@
 | 引用リポスト | ✅ | ✅ | ✅ | ✅ | |
 | リプライ | ✅ | ✅ | ✅ | ✅ | **iOS / Catalyst:** v3.9.1 より前は、返信先が返信のときも返信先の投稿を `reply.root` にしていたため、2 段目以降への返信がスレッドにつながらない不具合あり。返信先の `record.reply.root` を引き継ぐよう修正（Desktop `PostActions.tsx` と同じ方式、v3.9.1 で修正済み。修正前に投稿した返信のレコードは直らない） |
 | 投稿削除 | ✅ | ✅ | ✅ | ✅ | |
+| 投稿の編集（投稿後 5 分以内・1 回） | ⬜ | ❓ | ❓ | ❓ | **実装予定（公式の正式公開後）。** 公式 social-app v1.139.1 ではベータ機能（`post_editing:enable`、social-app PR #12551）。PDS の `putRecord`（`swapRecord` で競合防止）で書き換え、`getPosts` で AppView の受理を確認する方式。条件は投稿から 5 分以内・1 回のみ・アカウント作成から 7 日以上。変更できるのは本文・言語・ALT テキスト・コンテンツ警告の追加のみ。iOS / Catalyst / Android は各リポジトリで要確認 |
 | ブックマーク | ✅ | ✅ | ✅ | ✅ | |
 | スレッドゲート（返信制限） | ✅ | ✅ | ✅ | ✅ | |
 | ポストゲート（引用制限） | ✅ | ✅ | ✅ | ✅ | |
@@ -164,6 +168,8 @@
 | 通知グルーピング表示（同種アクションまとめ） | ✅ | ✅ | ✅ | ✅ | 「〇〇ほかN人が…」形式・複数アバター表示 |
 | OS ネイティブ通知（バックグラウンド） | ✅ | ✅ | ✅ | ✅ | Desktop: tauri-plugin-notification / iOS: BGAppRefreshTask + UNUserNotificationCenter / Android: WorkManager |
 | 通知ポスト内容プログレッシブ読み込み | ✅ | ✅ | ✅ | ✅ | 10件ずつバッチ分割＋バッチ内via-repost並列解決でUI段階描画 |
+| 通知タブ分割（通知 v2、`getGroupedNotifications`） | ⬜ | ❓ | ❓ | ❓ | **実装予定（API の安定化後）。** 公式 social-app v1.135.0 以降の通知 v2（すべて / 会話 / フォロワー / 投稿アラート等のタブ、social-app PR #11933）。公式が使う `app.bsky.notification.getGroupedNotifications` は lexicon に「UNSTABLE - DO NOT USE THIS ENDPOINT」と明記されているため、この注記が外れてから「投稿アラート購読」と合わせて実装する。それまでは `listNotifications` + クライアント側グルーピングを継続。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 投稿アラート購読（プロフィールのベル、`putActivitySubscription`）と `subscribed-post` 通知 | ⬜ | ❓ | ❓ | ❓ | **実装予定（通知タブ分割と同時）。** 特定アカウントの新規投稿を通知する購読。プロフィールのベルで設定し、通知の「投稿アラート」タブに表示される。iOS / Catalyst / Android は各リポジトリで要確認 |
 
 ---
 
@@ -248,6 +254,7 @@
 | 成人向けコンテンツ設定 | ✅ | ✅ | ✅ | ✅ | |
 | 通報機能（投稿/ユーザー） | ✅ | ✅ | ✅ | ✅ | |
 | ミュート / ブロック | ✅ | ✅ | ✅ | ✅ | |
+| モデレーション受信箱（通報の状況・運営からの通知・異議申し立て、`tools.ozone.inbox.*`） | N/A | ❓ | ❓ | ❓ | 公式 social-app v1.136.0 以降（social-app PR #11915）。**Desktop では実装しない**（2026-12-20 決定。公式 Web 版で確認する）。通報の送信は「通報機能」で対応済み。iOS / Catalyst / Android は各リポジトリで要確認 |
 
 ---
 
@@ -384,6 +391,8 @@
 |------|:-------:|
 | 自動更新（tauri-plugin-updater） | ⬜ |
 | 投稿言語（Bluesky アカウント設定から優先取得） | ⬜ |
+| 投稿の編集 + 編集済み表示・編集履歴（公式の正式公開後に実装） | ⬜ |
+| 通知タブ分割（通知 v2）+ 投稿アラート購読（API の安定化後に実装） | ⬜ |
 
 ### macOS (Catalyst) 未実装
 
