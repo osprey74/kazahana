@@ -76,7 +76,9 @@
     "originalSizeDimensions": "Abmessungen",
     "originalSizeType": "Typ",
     "originalSizeNote": "Dies sind die auf dem PDS gespeicherten Rohbytes. In Feeds werden Bilder von cdn.bsky.app neu kodiert.",
-    "originalSizeClose": "Schließen"
+    "originalSizeClose": "Schließen",
+    "saveAsImage": "Als Bild speichern",
+    "copyAsImage": "Als Bild kopieren"
   },
   "notification": {
     "liked": "gefällt dein Beitrag",
@@ -126,7 +128,9 @@
     "quotedBy": "Zitate",
     "empty": "Noch keine",
     "loadFailed": "Laden fehlgeschlagen",
-    "loadMore": "Mehr laden"
+    "loadMore": "Mehr laden",
+    "sortTop": "Top",
+    "sortLatest": "Neueste"
   },
   "feed": {
     "home": "Startseite",
@@ -184,7 +188,7 @@
     "noAlt": "Kein ALT-Text vorhanden"
   },
   "video": {
-    "addVideo": "Video hinzufügen (max. 100MB)",
+    "addVideo": "Video hinzufügen (max. 300MB)",
     "altPlaceholder": "Videobeschreibung (ALT)",
     "uploading": "Video wird hochgeladen...",
     "processing": "Video wird verarbeitet...",
@@ -193,7 +197,9 @@
       "limitReached": "Tägliches Video-Upload-Limit erreicht",
       "uploadFailed": "Video-Upload fehlgeschlagen",
       "processingFailed": "Videoverarbeitung fehlgeschlagen",
-      "authFailed": "Video-Upload-Authentifizierung fehlgeschlagen"
+      "authFailed": "Video-Upload-Authentifizierung fehlgeschlagen",
+      "tooLarge": "Videos dürfen höchstens 300MB groß sein",
+      "tooLong": "Videos dürfen höchstens 10 Minuten lang sein"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "Link kopieren",
     "copyImage": "Bild kopieren",
     "saveImage": "Bild speichern",
-    "searchWeb": "Im Web suchen"
+    "searchWeb": "Im Web suchen",
+    "postWithTag": "Mit diesem Tag posten",
+    "copyTag": "Tag kopieren"
   },
   "starterPack": {
     "noStarterPacks": "Keine Starterpakete",
@@ -433,7 +441,8 @@
     "leaveConfirm": "Diese Unterhaltung verlassen?",
     "accept": "Akzeptieren",
     "requests": "Nachrichtenanfragen",
-    "recentRecipients": "Zuletzt"
+    "recentRecipients": "Zuletzt",
+    "searchConversations": "Unterhaltungen suchen..."
   },
   "draft": {
     "title": "Entwürfe",

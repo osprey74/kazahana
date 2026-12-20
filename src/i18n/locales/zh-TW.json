@@ -76,7 +76,9 @@
     "originalSizeDimensions": "尺寸",
     "originalSizeType": "類型",
     "originalSizeNote": "這是儲存在 PDS 上的原始位元組。時間軸中顯示的圖片由 cdn.bsky.app 重新編碼。",
-    "originalSizeClose": "關閉"
+    "originalSizeClose": "關閉",
+    "saveAsImage": "儲存為圖片",
+    "copyAsImage": "複製為圖片"
   },
   "notification": {
     "liked": "對你的貼文按讚",
@@ -126,7 +128,9 @@
     "quotedBy": "引用的貼文",
     "empty": "尚無資料",
     "loadFailed": "載入失敗",
-    "loadMore": "載入更多"
+    "loadMore": "載入更多",
+    "sortTop": "熱門",
+    "sortLatest": "最新"
   },
   "feed": {
     "home": "首頁",
@@ -184,7 +188,7 @@
     "noAlt": "未設定 ALT 替代文字"
   },
   "video": {
-    "addVideo": "新增影片（最大 100MB）",
+    "addVideo": "新增影片（最大 300MB）",
     "altPlaceholder": "影片描述（ALT）",
     "uploading": "影片上傳中...",
     "processing": "正在處理影片...",
@@ -193,7 +197,9 @@
       "limitReached": "已達每日影片上傳上限",
       "uploadFailed": "影片上傳失敗",
       "processingFailed": "影片處理失敗",
-      "authFailed": "影片上傳驗證失敗"
+      "authFailed": "影片上傳驗證失敗",
+      "tooLarge": "影片大小不可超過 300MB",
+      "tooLong": "影片長度不可超過 10 分鐘"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "複製連結",
     "copyImage": "複製圖片",
     "saveImage": "儲存圖片",
-    "searchWeb": "在網路上搜尋"
+    "searchWeb": "在網路上搜尋",
+    "postWithTag": "使用此標籤發文",
+    "copyTag": "複製標籤"
   },
   "starterPack": {
     "noStarterPacks": "沒有入門包",
@@ -433,7 +441,8 @@
     "leaveConfirm": "離開此對話？",
     "accept": "接受",
     "requests": "訊息請求",
-    "recentRecipients": "最近"
+    "recentRecipients": "最近",
+    "searchConversations": "搜尋對話..."
   },
   "draft": {
     "title": "草稿",

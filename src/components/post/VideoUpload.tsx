@@ -1,4 +1,4 @@
-import { useRef, useCallback, type DragEvent } from "react";
+import { useRef, useCallback, useState, type DragEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../common/Icon";
 
@@ -20,6 +20,8 @@ interface VideoUploadProps {
 // even though lexicon app.bsky.embed.video.video.maxSize is still 100MB — the bsky video
 // service transcodes oversize uploads down to fit the lexicon limit.
 const MAX_SIZE = 300 * 1024 * 1024;
+// 10 minutes, the official client's limit (VIDEO_MAX_DURATION_MS in social-app).
+const MAX_DURATION_SEC = 10 * 60;
 const ACCEPTED_MIMES = ["video/mp4", "video/webm", "video/mpeg", "video/quicktime"];
 const ACCEPTED_EXTS = [".mp4", ".webm", ".mpeg", ".mov"];
 const ACCEPT_ATTR = [...ACCEPTED_MIMES, ...ACCEPTED_EXTS].join(",");
@@ -31,17 +33,47 @@ function isAcceptedVideo(file: File): boolean {
   return ext ? ACCEPTED_EXTS.includes(ext) : false;
 }
 
+/**
+ * Reads the duration from the file's metadata. Resolves null when the WebView cannot
+ * decode the container (some .mov / .mpeg files) — the server then decides.
+ */
+function readVideoDuration(file: File): Promise<number | null> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const el = document.createElement("video");
+    const finish = (value: number | null) => {
+      URL.revokeObjectURL(url);
+      resolve(value);
+    };
+    el.preload = "metadata";
+    el.onloadedmetadata = () => finish(Number.isFinite(el.duration) ? el.duration : null);
+    el.onerror = () => finish(null);
+    el.src = url;
+  });
+}
+
 export function VideoUpload({ video, onSelect, onRemove, onUpdateAlt, disabled }: VideoUploadProps) {
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const [error, setError] = useState<string | null>(null);
+
   const handleFile = useCallback(
-    (file: File) => {
+    async (file: File) => {
       if (!isAcceptedVideo(file)) return;
-      if (file.size > MAX_SIZE) return;
+      if (file.size > MAX_SIZE) {
+        setError(t("video.error.tooLarge"));
+        return;
+      }
+      const duration = await readVideoDuration(file);
+      if (duration !== null && duration > MAX_DURATION_SEC) {
+        setError(t("video.error.tooLong"));
+        return;
+      }
+      setError(null);
       onSelect(file);
     },
-    [onSelect],
+    [onSelect, t],
   );
 
   const handleDrop = useCallback(
@@ -89,28 +121,31 @@ export function VideoUpload({ video, onSelect, onRemove, onUpdateAlt, disabled }
   }
 
   return (
-    <div
-      onDrop={handleDrop}
-      onDragOver={handleDragOver}
-      onClick={() => !disabled && inputRef.current?.click()}
-      className={`border-2 border-dashed border-border-light rounded-btn p-3 text-center text-xs text-gray-400 transition-colors ${
-        disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:border-primary hover:text-primary"
-      }`}
-    >
-      <Icon name="videocam" size={16} className="inline-block mr-1 align-text-bottom" />
-      {t("video.addVideo")}
-      <input
-        ref={inputRef}
-        type="file"
-        accept={ACCEPT_ATTR}
-        className="hidden"
-        disabled={disabled}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) handleFile(file);
-          e.target.value = "";
-        }}
-      />
+    <div className="flex flex-col gap-1">
+      <div
+        onDrop={handleDrop}
+        onDragOver={handleDragOver}
+        onClick={() => !disabled && inputRef.current?.click()}
+        className={`border-2 border-dashed border-border-light rounded-btn p-3 text-center text-xs text-gray-400 transition-colors ${
+          disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:border-primary hover:text-primary"
+        }`}
+      >
+        <Icon name="videocam" size={16} className="inline-block mr-1 align-text-bottom" />
+        {t("video.addVideo")}
+        <input
+          ref={inputRef}
+          type="file"
+          accept={ACCEPT_ATTR}
+          className="hidden"
+          disabled={disabled}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) handleFile(file);
+            e.target.value = "";
+          }}
+        />
+      </div>
+      {error && <p role="alert" className="text-xs text-red-500">{error}</p>}
     </div>
   );
 }

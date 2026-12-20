@@ -15,6 +15,7 @@ import { BotBadge, isBotAccount } from "../common/BotBadge";
 import { Icon } from "../common/Icon";
 import { PostContent } from "../timeline/PostContent";
 import { getExternalEmbed } from "../../lib/embed/external";
+import { getPronouns } from "../../lib/pronouns";
 
 interface GroupedNotificationItemProps {
   group: NotificationGroup;
@@ -281,7 +282,7 @@ function NotificationActions({ post }: { post: PostView }) {
     const root = record.reply?.root ?? { uri: post.uri, cid: post.cid };
     openCompose({ replyTo: {
       uri: post.uri, cid: post.cid, root,
-      author: { handle: post.author.handle, displayName: post.author.displayName, avatar: post.author.avatar },
+      author: { handle: post.author.handle, displayName: post.author.displayName, avatar: post.author.avatar, pronouns: getPronouns(post.author) },
       text: record.text ?? "",
     }});
   };

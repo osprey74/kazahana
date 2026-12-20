@@ -589,6 +589,9 @@ export function ComposeModal() {
                 <span className="font-medium text-text-light dark:text-text-dark">
                   {replyTo.author.displayName || replyTo.author.handle}
                 </span>{" "}
+                {replyTo.author.pronouns && (
+                  <span className="text-gray-400 dark:text-gray-500">{replyTo.author.pronouns} </span>
+                )}
                 {t("post.replyTo")}
               </p>
               <p className="text-xs text-gray-400 truncate">{replyTo.text}</p>

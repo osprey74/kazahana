@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
+import { moderatePost } from "@atproto/api";
 import type { AppBskyFeedDefs } from "@atproto/api";
 type PostView = AppBskyFeedDefs.PostView;
 import { getAgent } from "../../lib/agent";
@@ -14,6 +15,9 @@ import { fetch as tauriFetch } from "@tauri-apps/plugin-http";
 import { save } from "@tauri-apps/plugin-dialog";
 import { writeFile } from "@tauri-apps/plugin-fs";
 import { Icon } from "../common/Icon";
+import { getPronouns } from "../../lib/pronouns";
+import { renderPostImage } from "../../lib/postImage";
+import { useModerationOpts } from "../../contexts/ModerationContext";
 import { extractImagesFromEmbed, GALLERY_RECORD_TYPE, GALLERY_VIEW_TYPE, type MediaImage as SharedMediaImage } from "../../lib/embed/gallery";
 
 interface PostActionsProps {
@@ -70,6 +74,7 @@ export function PostActions({ post, onSavingMediaChange }: PostActionsProps) {
         handle: post.author.handle,
         displayName: post.author.displayName,
         avatar: post.author.avatar,
+        pronouns: getPronouns(post.author),
       },
       text: record.text ?? "",
     }});
@@ -357,6 +362,8 @@ function PostMenu({ post, isOwnPost, onSavingMediaChange }: { post: PostView; is
   const [confirmingBlock, setConfirmingBlock] = useState(false);
   const [savingMedia, setSavingMedia] = useState(false);
   const [showOriginalSize, setShowOriginalSize] = useState(false);
+  const [renderingImage, setRenderingImage] = useState(false);
+  const moderationOpts = useModerationOpts();
   const [threadMuted, setThreadMuted] = useState(!!post.viewer?.threadMuted);
   const imageBlobs = getImageBlobs(post);
   const deletePost = useDeletePost();
@@ -399,6 +406,45 @@ function PostMenu({ post, isOwnPost, onSavingMediaChange }: { post: PostView; is
     const rkey = post.uri.split("/").pop();
     const url = `https://bsky.app/profile/${post.author.handle}/post/${rkey}`;
     navigator.clipboard.writeText(url);
+  };
+
+  /** Draws the post as a PNG card. Media that moderation blurs in the app is left out. */
+  const buildPostImage = () =>
+    renderPostImage(post, {
+      dark: document.documentElement.classList.contains("dark"),
+      locale: i18n.language,
+      hideMedia: moderationOpts ? moderatePost(post, moderationOpts).ui("contentMedia").blur : false,
+    });
+
+  const handleSaveAsImage = async () => {
+    setOpen(false);
+    setRenderingImage(true);
+    try {
+      const blob = await buildPostImage();
+      const rkey = post.uri.split("/").pop() ?? "post";
+      const filePath = await save({
+        defaultPath: `bluesky-${post.author.handle}-${rkey}.png`,
+        filters: [{ name: "Image", extensions: ["png"] }],
+      });
+      if (filePath) await writeFile(filePath, new Uint8Array(await blob.arrayBuffer()));
+    } catch (e) {
+      console.error("[PostImage] Failed to save:", e);
+    } finally {
+      setRenderingImage(false);
+    }
+  };
+
+  const handleCopyAsImage = async () => {
+    setOpen(false);
+    setRenderingImage(true);
+    try {
+      const blob = await buildPostImage();
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    } catch (e) {
+      console.error("[PostImage] Failed to copy:", e);
+    } finally {
+      setRenderingImage(false);
+    }
   };
 
   const handleSaveMedia = async () => {
@@ -577,6 +623,22 @@ function PostMenu({ post, isOwnPost, onSavingMediaChange }: { post: PostView; is
               >
                 <Icon name="translate" size={16} />
                 <span>{t("post.translate")}</span>
+              </button>
+              <button
+                onClick={handleSaveAsImage}
+                disabled={renderingImage}
+                className="w-full flex items-center gap-2 px-3 py-2 text-sm text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
+              >
+                <Icon name="image" size={16} />
+                <span>{t("post.saveAsImage")}</span>
+              </button>
+              <button
+                onClick={handleCopyAsImage}
+                disabled={renderingImage}
+                className="w-full flex items-center gap-2 px-3 py-2 text-sm text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
+              >
+                <Icon name="content_copy" size={16} />
+                <span>{t("post.copyAsImage")}</span>
               </button>
               {hasMediaInPost(post) && (
                 <button

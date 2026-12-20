@@ -6,7 +6,7 @@ interface ComposeState {
     uri: string;
     cid: string;
     root?: { uri: string; cid: string };
-    author: { handle: string; displayName?: string; avatar?: string };
+    author: { handle: string; displayName?: string; avatar?: string; pronouns?: string };
     text: string;
   } | null;
   quoteTo: {

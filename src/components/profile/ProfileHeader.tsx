@@ -17,6 +17,7 @@ import { VerificationBadge } from "../common/VerificationBadge";
 import { ContentWarning } from "../common/ContentWarning";
 import { ProfileDescription } from "./ProfileDescription";
 import { ProfileLinks } from "./ProfileLinks";
+import { getPronouns } from "../../lib/pronouns";
 interface ProfileHeaderProps {
   profile: ProfileViewDetailed;
   isOwnProfile: boolean;
@@ -38,6 +39,8 @@ export function ProfileHeader({ profile, isOwnProfile }: ProfileHeaderProps) {
   const [isMuted, setIsMuted] = useState(!!profile.viewer?.muted);
   const [isBlocking, setIsBlocking] = useState(!!profile.viewer?.blocking);
   const [blockUri, setBlockUri] = useState(profile.viewer?.blocking ?? "");
+  // Hidden when either account blocks the other, as the official client does.
+  const pronouns = isBlocking || profile.viewer?.blockedBy ? undefined : getPronouns(profile);
   const [showConfirm, setShowConfirm] = useState(false);
   const [showBlockConfirm, setShowBlockConfirm] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -230,6 +233,9 @@ export function ProfileHeader({ profile, isOwnProfile }: ProfileHeaderProps) {
           </h2>
           <div className="flex items-center gap-2 flex-wrap">
             <p className="text-sm text-gray-500">@{profile.handle}</p>
+            {pronouns && (
+              <span className="text-sm text-gray-400 dark:text-gray-500">{pronouns}</span>
+            )}
             {!isOwnProfile && profile.viewer?.followedBy && !isBlocking && (
               <span className="px-1.5 py-0.5 text-[11px] leading-none rounded bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
                 {t("profile.followsYou")}

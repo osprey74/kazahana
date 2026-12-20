@@ -39,16 +39,22 @@ export function useRepostedBy(uri: string) {
   });
 }
 
-export function useQuotes(uri: string) {
+export type QuotesSort = "top" | "latest";
+
+export function useQuotes(uri: string, sort: QuotesSort = "latest") {
   return useInfiniteQuery({
-    queryKey: ["quotes", uri],
+    queryKey: ["quotes", uri, sort],
     queryFn: async ({ pageParam }) => {
       const agent = getAgent();
-      const res = await agent.app.bsky.feed.getQuotes({
+      // `sort` ("top" = by like count, "latest" = newest first) is in the lexicon but not
+      // yet in the @atproto/api 0.20.16 types, so pass it through a cast.
+      const params = {
         uri,
         limit: 20,
         cursor: pageParam as string | undefined,
-      });
+        sort,
+      } as Parameters<typeof agent.app.bsky.feed.getQuotes>[0];
+      const res = await agent.app.bsky.feed.getQuotes(params);
       return res.data;
     },
     initialPageParam: undefined as string | undefined,

@@ -61,6 +61,7 @@ export function PostContent({ text, facets }: PostContentProps) {
           return (
             <button
               key={i}
+              data-hashtag={seg.tag.tag}
               onClick={(e) => {
                 e.stopPropagation();
                 navigate(`/search?q=${encodeURIComponent(`#${seg.tag!.tag}`)}`);

@@ -57,6 +57,7 @@ export function ProfileDescription({ text }: ProfileDescriptionProps) {
           return (
             <button
               key={i}
+              data-hashtag={seg.tag.tag}
               onClick={() => navigate(`/search?q=${encodeURIComponent(`#${seg.tag!.tag}`)}`)}
               className="text-primary hover:underline"
             >
