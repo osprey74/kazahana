@@ -76,7 +76,9 @@
     "originalSizeDimensions": "Dimensões",
     "originalSizeType": "Tipo",
     "originalSizeNote": "Estes são os bytes brutos armazenados no PDS. As imagens nos feeds são recodificadas pelo cdn.bsky.app.",
-    "originalSizeClose": "Fechar"
+    "originalSizeClose": "Fechar",
+    "saveAsImage": "Salvar como imagem",
+    "copyAsImage": "Copiar como imagem"
   },
   "notification": {
     "liked": "curtiu sua publicação",
@@ -126,7 +128,9 @@
     "quotedBy": "Citações",
     "empty": "Nenhum ainda",
     "loadFailed": "Falha ao carregar",
-    "loadMore": "Carregar mais"
+    "loadMore": "Carregar mais",
+    "sortTop": "Principais",
+    "sortLatest": "Recentes"
   },
   "feed": {
     "home": "Início",
@@ -184,7 +188,7 @@
     "noAlt": "Texto ALT não definido"
   },
   "video": {
-    "addVideo": "Adicionar vídeo (máx. 100MB)",
+    "addVideo": "Adicionar vídeo (máx. 300MB)",
     "altPlaceholder": "Descrição do vídeo (ALT)",
     "processing": "Processando vídeo...",
     "uploading": "Enviando vídeo...",
@@ -193,7 +197,9 @@
       "limitReached": "Limite diário de upload de vídeo atingido",
       "uploadFailed": "Falha ao enviar vídeo",
       "processingFailed": "Falha no processamento do vídeo",
-      "authFailed": "Falha na autenticação do upload de vídeo"
+      "authFailed": "Falha na autenticação do upload de vídeo",
+      "tooLarge": "Os vídeos devem ter no máximo 300MB",
+      "tooLong": "Os vídeos devem ter no máximo 10 minutos"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "Copiar link",
     "copyImage": "Copiar imagem",
     "saveImage": "Salvar imagem",
-    "searchWeb": "Pesquisar na web"
+    "searchWeb": "Pesquisar na web",
+    "postWithTag": "Publicar com esta tag",
+    "copyTag": "Copiar tag"
   },
   "starterPack": {
     "noStarterPacks": "Nenhum pacote inicial",
@@ -433,7 +441,8 @@
     "leaveConfirm": "Sair desta conversa?",
     "accept": "Aceitar",
     "requests": "Solicitações de mensagens",
-    "recentRecipients": "Recentes"
+    "recentRecipients": "Recentes",
+    "searchConversations": "Pesquisar conversas..."
   },
   "draft": {
     "title": "Rascunhos",

@@ -76,7 +76,9 @@
     "originalSizeDimensions": "Dimensiones",
     "originalSizeType": "Tipo",
     "originalSizeNote": "Estos son los bytes originales almacenados en el PDS. Las imágenes en los feeds son recodificadas por cdn.bsky.app.",
-    "originalSizeClose": "Cerrar"
+    "originalSizeClose": "Cerrar",
+    "saveAsImage": "Guardar como imagen",
+    "copyAsImage": "Copiar como imagen"
   },
   "notification": {
     "liked": "le dio me gusta a tu publicación",
@@ -126,7 +128,9 @@
     "quotedBy": "Citas",
     "empty": "Ninguno aún",
     "loadFailed": "Error al cargar",
-    "loadMore": "Cargar más"
+    "loadMore": "Cargar más",
+    "sortTop": "Destacados",
+    "sortLatest": "Recientes"
   },
   "feed": {
     "home": "Inicio",
@@ -184,7 +188,7 @@
     "noAlt": "Sin texto ALT"
   },
   "video": {
-    "addVideo": "Añadir vídeo (máx. 100MB)",
+    "addVideo": "Añadir vídeo (máx. 300MB)",
     "altPlaceholder": "Descripción del vídeo (ALT)",
     "uploading": "Subiendo vídeo...",
     "processing": "Procesando vídeo...",
@@ -193,7 +197,9 @@
       "limitReached": "Límite diario de subida de vídeos alcanzado",
       "uploadFailed": "Error al subir el vídeo",
       "processingFailed": "Error al procesar el vídeo",
-      "authFailed": "Error de autenticación al subir el vídeo"
+      "authFailed": "Error de autenticación al subir el vídeo",
+      "tooLarge": "Los vídeos deben pesar 300MB como máximo",
+      "tooLong": "Los vídeos deben durar 10 minutos como máximo"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "Copiar enlace",
     "copyImage": "Copiar imagen",
     "saveImage": "Guardar imagen",
-    "searchWeb": "Buscar en la web"
+    "searchWeb": "Buscar en la web",
+    "postWithTag": "Publicar con esta etiqueta",
+    "copyTag": "Copiar etiqueta"
   },
   "starterPack": {
     "noStarterPacks": "No hay paquetes de inicio",
@@ -433,7 +441,8 @@
     "leaveConfirm": "¿Abandonar esta conversación?",
     "accept": "Aceptar",
     "requests": "Solicitudes de mensajes",
-    "recentRecipients": "Recientes"
+    "recentRecipients": "Recientes",
+    "searchConversations": "Buscar conversaciones..."
   },
   "draft": {
     "title": "Borradores",

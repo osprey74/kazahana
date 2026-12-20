@@ -1,11 +1,11 @@
-import { useMemo, useCallback } from "react";
+import { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { moderateProfile, moderatePost } from "@atproto/api";
 import type { AppBskyActorDefs, AppBskyFeedDefs } from "@atproto/api";
 type ProfileView = AppBskyActorDefs.ProfileView;
 type PostView = AppBskyFeedDefs.PostView;
 import { usePostListStore } from "../../stores/postListStore";
-import { useLikes, useRepostedBy, useQuotes } from "../../hooks/usePostLists";
+import { useLikes, useRepostedBy, useQuotes, type QuotesSort } from "../../hooks/usePostLists";
 import { useModerationOpts } from "../../contexts/ModerationContext";
 import { UserListItem } from "../profile/UserListItem";
 import { PostCard } from "../timeline/PostCard";
@@ -141,14 +141,52 @@ function RepostsList({ uri }: { uri: string }) {
   );
 }
 
+const QUOTE_SORTS: { sort: QuotesSort; labelKey: string }[] = [
+  { sort: "top", labelKey: "postList.sortTop" },
+  { sort: "latest", labelKey: "postList.sortLatest" },
+];
+
 function QuotesList({ uri }: { uri: string }) {
   const { t } = useTranslation();
+  const [sort, setSort] = useState<QuotesSort>("top");
+
+  return (
+    <div>
+      <div className="flex border-b border-border-light dark:border-border-dark sticky top-0 bg-white dark:bg-bg-dark z-10">
+        {QUOTE_SORTS.map(({ sort: s, labelKey }) => (
+          <button
+            key={s}
+            onClick={() => setSort(s)}
+            aria-current={sort === s}
+            className={`flex-1 py-2 text-sm font-medium transition-colors ${
+              sort === s
+                ? "text-primary border-b-2 border-primary"
+                : "text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+            }`}
+          >
+            {t(labelKey)}
+          </button>
+        ))}
+      </div>
+      <SortedQuotesList key={sort} uri={uri} sort={sort} />
+    </div>
+  );
+}
+
+function SortedQuotesList({ uri, sort }: { uri: string; sort: QuotesSort }) {
+  const { t } = useTranslation();
   const moderationOpts = useModerationOpts();
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } = useQuotes(uri);
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } = useQuotes(uri, sort);
 
   const items = useMemo(() => {
     if (!data?.pages) return [];
-    const all = data.pages.flatMap((page) => page.posts);
+    // A rebuilt "top" ranking can repeat a post across pages; keep the first occurrence.
+    const seen = new Set<string>();
+    const all = data.pages.flatMap((page) => page.posts).filter((post) => {
+      if (seen.has(post.uri)) return false;
+      seen.add(post.uri);
+      return true;
+    });
     if (!moderationOpts) return all;
     return all.filter((post) => !moderatePost(post, moderationOpts).ui("contentList").filter);
   }, [data, moderationOpts]);

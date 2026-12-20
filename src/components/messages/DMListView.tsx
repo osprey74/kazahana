@@ -1,19 +1,25 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Virtuoso } from "react-virtuoso";
-import type { ChatBskyConvoDefs } from "@atproto/api";
+import { ChatBskyConvoDefs } from "@atproto/api";
 import { useConversations } from "../../hooks/useConversations";
 import { useDMComposeStore } from "../../stores/dmComposeStore";
 import { useCreateGroupStore } from "../../stores/createGroupStore";
+import { useAuthStore } from "../../stores/authStore";
 import { ConversationItem } from "./ConversationItem";
 import { LoadingSpinner } from "../common/LoadingSpinner";
 import { Icon } from "../common/Icon";
+
+/** Upper bound on pages loaded for a search, so a huge inbox is not fetched in full. */
+const SEARCH_MAX_PAGES = 10;
 
 export function DMListView() {
   const { t } = useTranslation();
   const [scrollParent, setScrollParent] = useState<HTMLElement | null>(null);
   const openCompose = useDMComposeStore((s) => s.open);
   const openCreateGroup = useCreateGroupStore((s) => s.open);
+  const myDid = useAuthStore((s) => s.profile?.did);
+  const [search, setSearch] = useState("");
 
   useLayoutEffect(() => {
     setScrollParent(document.querySelector("main"));
@@ -45,6 +51,31 @@ export function DMListView() {
       fetchNextPage();
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+
+  // Matches a 1:1 chat by the other member's name / handle and a group chat by its name.
+  const query = search.trim().toLocaleLowerCase();
+  const filtered = useMemo(() => {
+    if (!query) return items;
+    return items.filter((convo) => {
+      if (ChatBskyConvoDefs.isGroupConvo(convo.kind)) {
+        return convo.kind.name.toLocaleLowerCase().includes(query);
+      }
+      return convo.members.some(
+        (m) =>
+          m.did !== myDid &&
+          ((m.displayName ?? "").toLocaleLowerCase().includes(query) ||
+            m.handle.toLocaleLowerCase().includes(query)),
+      );
+    });
+  }, [items, query, myDid]);
+
+  // The search only sees loaded conversations, so keep loading while a query is active.
+  const pageCount = data?.pages.length ?? 0;
+  useEffect(() => {
+    if (query && hasNextPage && !isFetchingNextPage && pageCount < SEARCH_MAX_PAGES) {
+      fetchNextPage();
+    }
+  }, [query, hasNextPage, isFetchingNextPage, pageCount, fetchNextPage]);
 
   if (isLoading) return <LoadingSpinner />;
 
@@ -91,17 +122,48 @@ export function DMListView() {
   if (!scrollParent) return null;
 
   return (
-    <Virtuoso
-      customScrollParent={scrollParent}
-      data={items}
-      endReached={loadMore}
-      overscan={200}
-      itemContent={(_index, item: ChatBskyConvoDefs.ConvoView) => (
-        <ConversationItem conversation={item} />
+    <div>
+      <div className="sticky top-0 z-20 bg-white dark:bg-bg-dark px-4 py-2 border-b border-border-light dark:border-border-dark">
+        <div className="relative">
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t("messages.searchConversations")}
+            aria-label={t("messages.searchConversations")}
+            className="w-full px-3 py-1.5 pr-8 border border-border-light dark:border-border-dark rounded-btn text-sm bg-transparent text-text-light dark:text-text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            >
+              <Icon name="close" size={16} />
+            </button>
+          )}
+        </div>
+      </div>
+      {filtered.length === 0 ? (
+        isFetchingNextPage ? (
+          <LoadingSpinner />
+        ) : (
+          <p className="text-center py-8 text-gray-400">{t("search.noResults")}</p>
+        )
+      ) : (
+        <Virtuoso
+          customScrollParent={scrollParent}
+          data={filtered}
+          endReached={loadMore}
+          overscan={200}
+          itemContent={(_index, item: ChatBskyConvoDefs.ConvoView) => (
+            <ConversationItem conversation={item} />
+          )}
+          components={{
+            Footer: () => (isFetchingNextPage ? <LoadingSpinner /> : null),
+          }}
+        />
       )}
-      components={{
-        Footer: () => (isFetchingNextPage ? <LoadingSpinner /> : null),
-      }}
-    />
+    </div>
   );
 }

@@ -12,6 +12,8 @@ import { SystemMessage } from "./SystemMessage";
 import { Avatar } from "../common/Avatar";
 import { LoadingSpinner } from "../common/LoadingSpinner";
 import { Icon } from "../common/Icon";
+import { useProfile } from "../../hooks/useProfile";
+import { getPronouns } from "../../lib/pronouns";
 
 /** Consecutive messages from the same sender within this window are grouped under one name/avatar. */
 const SENDER_RUN_GAP_MS = 5 * 60 * 1000;
@@ -159,6 +161,12 @@ export function DMThreadView() {
   const group = ChatBskyConvoDefs.isGroupConvo(convo?.kind) ? convo?.kind : null;
   const isGroup = !!group;
   const other = convo?.members.find((m) => m.did !== myDid) ?? convo?.members[0];
+  // Chat member views carry no pronouns, so read them from the app profile (1:1 only).
+  const otherProfile = useProfile(!isGroup && other ? other.handle : "");
+  const otherPronouns =
+    otherProfile.data && !otherProfile.data.viewer?.blocking && !otherProfile.data.viewer?.blockedBy
+      ? getPronouns(otherProfile.data)
+      : undefined;
   const isRequest = convo?.status === "request";
   const isLocked = group?.lockStatus === "locked" || group?.lockStatus === "locked-permanently";
 
@@ -279,7 +287,10 @@ export function DMThreadView() {
               <p className="text-sm font-medium text-text-light dark:text-text-dark leading-tight">
                 {other.displayName || other.handle}
               </p>
-              <p className="text-xs text-gray-400">@{other.handle}</p>
+              <p className="text-xs text-gray-400">
+                @{other.handle}
+                {otherPronouns && <span className="ml-2">{otherPronouns}</span>}
+              </p>
             </div>
           </button>
         ) : null}

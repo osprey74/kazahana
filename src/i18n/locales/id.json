@@ -76,7 +76,9 @@
     "originalSizeDimensions": "Dimensi",
     "originalSizeType": "Jenis",
     "originalSizeNote": "Ini adalah byte asli yang disimpan di PDS. Gambar di feed dikompres ulang oleh cdn.bsky.app.",
-    "originalSizeClose": "Tutup"
+    "originalSizeClose": "Tutup",
+    "saveAsImage": "Simpan sebagai gambar",
+    "copyAsImage": "Salin sebagai gambar"
   },
   "notification": {
     "liked": "menyukai postingan Anda",
@@ -126,7 +128,9 @@
     "quotedBy": "Kutipan",
     "empty": "Belum ada",
     "loadFailed": "Gagal memuat",
-    "loadMore": "Muat lebih banyak"
+    "loadMore": "Muat lebih banyak",
+    "sortTop": "Teratas",
+    "sortLatest": "Terbaru"
   },
   "feed": {
     "home": "Beranda",
@@ -184,7 +188,7 @@
     "noAlt": "Teks ALT belum diisi"
   },
   "video": {
-    "addVideo": "Tambahkan video (maks. 100MB)",
+    "addVideo": "Tambahkan video (maks. 300MB)",
     "altPlaceholder": "Deskripsi video (ALT)",
     "processing": "Memproses video...",
     "uploading": "Mengunggah video...",
@@ -193,7 +197,9 @@
       "limitReached": "Batas unggah video harian tercapai",
       "uploadFailed": "Gagal mengunggah video",
       "processingFailed": "Pemrosesan video gagal",
-      "authFailed": "Autentikasi unggah video gagal"
+      "authFailed": "Autentikasi unggah video gagal",
+      "tooLarge": "Ukuran video maksimal 300MB",
+      "tooLong": "Durasi video maksimal 10 menit"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "Salin tautan",
     "copyImage": "Salin gambar",
     "saveImage": "Simpan gambar",
-    "searchWeb": "Cari di web"
+    "searchWeb": "Cari di web",
+    "postWithTag": "Posting dengan tag ini",
+    "copyTag": "Salin tag"
   },
   "starterPack": {
     "noStarterPacks": "Tidak ada paket starter",
@@ -433,7 +441,8 @@
     "leaveConfirm": "Tinggalkan percakapan ini?",
     "accept": "Terima",
     "requests": "Permintaan pesan",
-    "recentRecipients": "Terbaru"
+    "recentRecipients": "Terbaru",
+    "searchConversations": "Cari percakapan..."
   },
   "draft": {
     "title": "Draf",

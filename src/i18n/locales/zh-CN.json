@@ -76,7 +76,9 @@
     "originalSizeDimensions": "尺寸",
     "originalSizeType": "类型",
     "originalSizeNote": "这是存储在 PDS 上的原始字节。时间线中显示的图片由 cdn.bsky.app 重新编码。",
-    "originalSizeClose": "关闭"
+    "originalSizeClose": "关闭",
+    "saveAsImage": "保存为图片",
+    "copyAsImage": "复制为图片"
   },
   "notification": {
     "liked": "赞了你的帖子",
@@ -126,7 +128,9 @@
     "quotedBy": "引用的帖子",
     "empty": "暂无数据",
     "loadFailed": "加载失败",
-    "loadMore": "加载更多"
+    "loadMore": "加载更多",
+    "sortTop": "热门",
+    "sortLatest": "最新"
   },
   "feed": {
     "home": "首页",
@@ -184,7 +188,7 @@
     "noAlt": "未设置 ALT 文字"
   },
   "video": {
-    "addVideo": "添加视频（最大 100MB）",
+    "addVideo": "添加视频（最大 300MB）",
     "altPlaceholder": "视频描述（ALT）",
     "uploading": "视频上传中...",
     "processing": "正在处理视频...",
@@ -193,7 +197,9 @@
       "limitReached": "已达每日视频上传上限",
       "uploadFailed": "视频上传失败",
       "processingFailed": "视频处理失败",
-      "authFailed": "视频上传认证失败"
+      "authFailed": "视频上传认证失败",
+      "tooLarge": "视频大小不能超过 300MB",
+      "tooLong": "视频时长不能超过 10 分钟"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "复制链接",
     "copyImage": "复制图片",
     "saveImage": "保存图片",
-    "searchWeb": "在网上搜索"
+    "searchWeb": "在网上搜索",
+    "postWithTag": "使用此标签发帖",
+    "copyTag": "复制标签"
   },
   "starterPack": {
     "noStarterPacks": "没有入门包",
@@ -433,7 +441,8 @@
     "leaveConfirm": "离开此对话？",
     "accept": "接受",
     "requests": "消息请求",
-    "recentRecipients": "最近"
+    "recentRecipients": "最近",
+    "searchConversations": "搜索会话..."
   },
   "draft": {
     "title": "草稿",

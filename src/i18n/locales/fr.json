@@ -76,7 +76,9 @@
     "originalSizeDimensions": "Dimensions",
     "originalSizeType": "Type",
     "originalSizeNote": "Voici les octets bruts stockés sur le PDS. Les images dans les flux sont ré-encodées par cdn.bsky.app.",
-    "originalSizeClose": "Fermer"
+    "originalSizeClose": "Fermer",
+    "saveAsImage": "Enregistrer comme image",
+    "copyAsImage": "Copier comme image"
   },
   "notification": {
     "liked": "a aimé votre publication",
@@ -126,7 +128,9 @@
     "quotedBy": "Citations",
     "empty": "Aucun pour le moment",
     "loadFailed": "Échec du chargement",
-    "loadMore": "Charger plus"
+    "loadMore": "Charger plus",
+    "sortTop": "Populaires",
+    "sortLatest": "Récents"
   },
   "feed": {
     "home": "Accueil",
@@ -184,7 +188,7 @@
     "noAlt": "Aucun texte ALT défini"
   },
   "video": {
-    "addVideo": "Ajouter une vidéo (100 Mo max)",
+    "addVideo": "Ajouter une vidéo (300 Mo max)",
     "altPlaceholder": "Description de la vidéo (ALT)",
     "uploading": "Envoi de la vidéo...",
     "processing": "Traitement de la vidéo...",
@@ -193,7 +197,9 @@
       "limitReached": "Limite quotidienne d'envoi de vidéos atteinte",
       "uploadFailed": "Échec de l'envoi de la vidéo",
       "processingFailed": "Échec du traitement de la vidéo",
-      "authFailed": "Échec de l'authentification pour l'envoi de vidéo"
+      "authFailed": "Échec de l'authentification pour l'envoi de vidéo",
+      "tooLarge": "Les vidéos ne doivent pas dépasser 300 Mo",
+      "tooLong": "Les vidéos ne doivent pas dépasser 10 minutes"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "Copier le lien",
     "copyImage": "Copier l'image",
     "saveImage": "Enregistrer l'image",
-    "searchWeb": "Rechercher sur le Web"
+    "searchWeb": "Rechercher sur le Web",
+    "postWithTag": "Publier avec ce tag",
+    "copyTag": "Copier le tag"
   },
   "starterPack": {
     "noStarterPacks": "Aucun pack de démarrage",
@@ -433,7 +441,8 @@
     "leaveConfirm": "Quitter cette conversation ?",
     "accept": "Accepter",
     "requests": "Demandes de messages",
-    "recentRecipients": "Récents"
+    "recentRecipients": "Récents",
+    "searchConversations": "Rechercher des conversations..."
   },
   "draft": {
     "title": "Brouillons",

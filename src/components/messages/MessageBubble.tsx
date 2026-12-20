@@ -16,7 +16,8 @@ const dateFnsLocales: Record<string, Locale> = {
   ja, en: enUS, de, es, fr, ko, pt, ru, id, "zh-TW": zhTW, "zh-CN": zhCN,
 };
 
-const QUICK_EMOJIS = ["❤️", "👍", "😂", "😮", "😢", "🎉"];
+// 😭 matches the official client's default set (social-app PR #12565 swapped 😢 for 😭).
+const QUICK_EMOJIS = ["❤️", "👍", "😂", "😮", "😭", "🎉"];
 
 export interface ReplyTargetSelection {
   messageId: string;
@@ -220,6 +221,7 @@ export function MessageBubble({ message, isMine, convoId, onReply, senderInfo }:
                 <button
                   type="button"
                   key={i}
+                  data-hashtag={seg.tag.tag}
                   onClick={() => navigate(`/search?q=${encodeURIComponent(`#${seg.tag!.tag}`)}`)}
                   className={isMine ? "underline hover:opacity-80" : "text-primary hover:underline"}
                 >

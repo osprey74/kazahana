@@ -45,19 +45,20 @@ Kazahana is designed as a **lightweight, always-running companion app** — not 
 - [x] Thread view
 - [x] OP thread numbering badge (shows a post's position within the author's contiguous self-thread, e.g. 2/3 — compatible with official v1.130)
 - [x] Notifications (like, repost, follow, mention, reply, quote, like-via-repost, repost-via-repost)
-- [x] User profile / Follow / Unfollow / Likes / Media tabs / Pinned post / "Follows you" badge / Profile links / Open profile on Bluesky web
+- [x] User profile / Follow / Unfollow / Likes / Media tabs / Pinned post / "Follows you" badge / Profile links / Pronouns / Open profile on Bluesky web
 - [x] Search (posts & users)
 - [x] Dark / Light / System theme
 - [x] i18n (Japanese / English)
 - [x] Content moderation (label-based filtering, blur, settings)
 - [x] Custom feeds & list feeds (tab selector)
 - [x] Threadgate & postgate (reply / quote restrictions)
-- [x] Video attachments (upload, HLS playback, volume setting — up to 300MB, compatible with official v1.123)
+- [x] Video attachments (upload, HLS playback, volume setting — up to 300MB / 10 minutes, compatible with official v1.123)
 - [x] Desktop notifications (with reason breakdown: like/repost/reply/mention/follow/quote/like-via-repost/repost-via-repost)
 - [x] Auto-start on OS boot (optional)
 - [x] Bookmarks
-- [x] Quote post
-- [x] Direct messages (with recipient history for quick compose)
+- [x] Quote post (quote list sortable by Top / Latest)
+- [x] Save or copy a post as an image
+- [x] Direct messages (with recipient history for quick compose, conversation search)
 - [x] Bookmarklet & custom URI protocol (`kazahana://compose`) for quick sharing from browser
 - [x] Window size & position persistence (save on exit, restore on launch)
 - [x] System tray: left-click to restore, right-click menu (Open Window / Minimize / Exit)

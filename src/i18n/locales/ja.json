@@ -76,7 +76,9 @@
     "originalSizeDimensions": "寸法",
     "originalSizeType": "種別",
     "originalSizeNote": "PDS に保存された原本のバイト数です。タイムラインで表示される画像は cdn.bsky.app により再圧縮されています。",
-    "originalSizeClose": "閉じる"
+    "originalSizeClose": "閉じる",
+    "saveAsImage": "画像として保存",
+    "copyAsImage": "画像としてコピー"
   },
   "notification": {
     "liked": "がいいねしました",
@@ -126,7 +128,9 @@
     "quotedBy": "引用した投稿",
     "empty": "まだありません",
     "loadFailed": "読み込みに失敗しました",
-    "loadMore": "もっと見る"
+    "loadMore": "もっと見る",
+    "sortTop": "人気順",
+    "sortLatest": "新着順"
   },
   "feed": {
     "home": "ホーム",
@@ -185,7 +189,7 @@
     "noAlt": "ALTテキスト設定なし"
   },
   "video": {
-    "addVideo": "動画を追加（100MB以下）",
+    "addVideo": "動画を追加（300MB以下）",
     "altPlaceholder": "動画の説明（ALT）",
     "uploading": "動画をアップロード中...",
     "processing": "変換処理中...",
@@ -194,7 +198,9 @@
       "limitReached": "本日の動画アップロード上限に達しました",
       "uploadFailed": "動画のアップロードに失敗しました",
       "processingFailed": "動画の処理に失敗しました",
-      "authFailed": "動画アップロードの認証に失敗しました"
+      "authFailed": "動画アップロードの認証に失敗しました",
+      "tooLarge": "動画は300MB以下にしてください",
+      "tooLong": "動画は10分以内にしてください"
     }
   },
   "profile": {
@@ -373,7 +379,9 @@
     "copyLink": "リンクをコピー",
     "copyImage": "画像をコピー",
     "saveImage": "画像を保存",
-    "searchWeb": "Webで検索"
+    "searchWeb": "Webで検索",
+    "postWithTag": "このタグで投稿",
+    "copyTag": "タグをコピー"
   },
   "starterPack": {
     "noStarterPacks": "スターターパックはありません",
@@ -560,7 +568,8 @@
         "userKicked": "このグループから削除されたため再参加できません",
         "unknown": "参加申請の処理に失敗しました"
       }
-    }
+    },
+    "searchConversations": "会話を検索..."
   },
   "draft": {
     "title": "下書き",

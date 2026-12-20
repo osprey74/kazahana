@@ -76,7 +76,9 @@
     "originalSizeDimensions": "해상도",
     "originalSizeType": "형식",
     "originalSizeNote": "PDS에 저장된 원본 바이트입니다. 피드에 표시되는 이미지는 cdn.bsky.app에서 재인코딩됩니다.",
-    "originalSizeClose": "닫기"
+    "originalSizeClose": "닫기",
+    "saveAsImage": "이미지로 저장",
+    "copyAsImage": "이미지로 복사"
   },
   "notification": {
     "liked": "님이 게시물을 좋아합니다",
@@ -126,7 +128,9 @@
     "quotedBy": "인용한 게시물",
     "empty": "아직 없습니다",
     "loadFailed": "로드 실패",
-    "loadMore": "더 보기"
+    "loadMore": "더 보기",
+    "sortTop": "인기순",
+    "sortLatest": "최신순"
   },
   "feed": {
     "home": "홈",
@@ -184,7 +188,7 @@
     "noAlt": "ALT 텍스트가 설정되지 않았습니다"
   },
   "video": {
-    "addVideo": "동영상 추가 (최대 100MB)",
+    "addVideo": "동영상 추가 (최대 300MB)",
     "altPlaceholder": "동영상 설명 (ALT)",
     "processing": "동영상 처리 중...",
     "uploading": "동영상 업로드 중...",
@@ -193,7 +197,9 @@
       "limitReached": "일일 동영상 업로드 한도에 도달했습니다",
       "uploadFailed": "동영상 업로드에 실패했습니다",
       "processingFailed": "동영상 처리에 실패했습니다",
-      "authFailed": "동영상 업로드 인증에 실패했습니다"
+      "authFailed": "동영상 업로드 인증에 실패했습니다",
+      "tooLarge": "동영상은 300MB 이하여야 합니다",
+      "tooLong": "동영상은 10분 이하여야 합니다"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "링크 복사",
     "copyImage": "이미지 복사",
     "saveImage": "이미지 저장",
-    "searchWeb": "웹에서 검색"
+    "searchWeb": "웹에서 검색",
+    "postWithTag": "이 태그로 게시",
+    "copyTag": "태그 복사"
   },
   "starterPack": {
     "noStarterPacks": "스타터 팩이 없습니다",
@@ -433,7 +441,8 @@
     "leaveConfirm": "이 대화에서 나가시겠습니까?",
     "accept": "수락",
     "requests": "메시지 요청",
-    "recentRecipients": "최근"
+    "recentRecipients": "최근",
+    "searchConversations": "대화 검색..."
   },
   "draft": {
     "title": "임시 저장",

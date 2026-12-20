@@ -4,6 +4,7 @@ import { save } from "@tauri-apps/plugin-dialog";
 import { writeFile } from "@tauri-apps/plugin-fs";
 import { fetch as tauriFetch } from "@tauri-apps/plugin-http";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { useComposeStore } from "../../stores/composeStore";
 
 interface TargetInfo {
   hasSelection: boolean;
@@ -12,6 +13,8 @@ interface TargetInfo {
   inputElement: HTMLInputElement | HTMLTextAreaElement | null;
   linkHref: string | null;
   imageSrc: string | null;
+  /** Hashtag without the leading "#", when the click landed on a tag in rich text. */
+  hashtag: string | null;
 }
 
 interface MenuState {
@@ -28,6 +31,7 @@ const INITIAL_TARGET: TargetInfo = {
   inputElement: null,
   linkHref: null,
   imageSrc: null,
+  hashtag: null,
 };
 
 export function ContextMenu() {
@@ -63,6 +67,8 @@ export function ContextMenu() {
 
       const imageSrc = el instanceof HTMLImageElement ? el.src : null;
 
+      const hashtag = el.closest<HTMLElement>("[data-hashtag]")?.dataset.hashtag ?? null;
+
       setMenu({
         isOpen: true,
         x: e.clientX,
@@ -74,6 +80,7 @@ export function ContextMenu() {
           inputElement,
           linkHref,
           imageSrc,
+          hashtag,
         },
       });
     };
@@ -213,8 +220,29 @@ export function ContextMenu() {
     }
   };
 
+  const handlePostWithTag = () => {
+    close();
+    if (!target.hashtag) return;
+    useComposeStore.getState().open({ initialText: `#${target.hashtag} ` });
+  };
+
+  const handleCopyTag = () => {
+    close();
+    if (target.hashtag) {
+      navigator.clipboard.writeText(`#${target.hashtag}`);
+    }
+  };
+
   // Build menu items
   const items: (MenuItem | "separator")[] = [];
+
+  if (target.hashtag) {
+    items.push({ label: t("contextMenu.postWithTag"), action: handlePostWithTag });
+    items.push({ label: t("contextMenu.copyTag"), action: handleCopyTag });
+    if (target.linkHref || target.imageSrc || target.isInput || target.hasSelection) {
+      items.push("separator");
+    }
+  }
 
   if (target.linkHref) {
     items.push({ label: t("contextMenu.copyLink"), action: handleCopyLink });

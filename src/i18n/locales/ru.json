@@ -76,7 +76,9 @@
     "originalSizeDimensions": "Разрешение",
     "originalSizeType": "Тип",
     "originalSizeNote": "Это исходные байты, хранящиеся на PDS. Изображения в лентах повторно кодируются cdn.bsky.app.",
-    "originalSizeClose": "Закрыть"
+    "originalSizeClose": "Закрыть",
+    "saveAsImage": "Сохранить как изображение",
+    "copyAsImage": "Копировать как изображение"
   },
   "notification": {
     "liked": "оценил(а) ваш пост",
@@ -126,7 +128,9 @@
     "quotedBy": "Цитаты",
     "empty": "Пока нет",
     "loadFailed": "Ошибка загрузки",
-    "loadMore": "Загрузить ещё"
+    "loadMore": "Загрузить ещё",
+    "sortTop": "Популярные",
+    "sortLatest": "Новые"
   },
   "feed": {
     "home": "Главная",
@@ -184,7 +188,7 @@
     "noAlt": "Текст ALT не задан"
   },
   "video": {
-    "addVideo": "Добавить видео (макс. 100МБ)",
+    "addVideo": "Добавить видео (макс. 300МБ)",
     "altPlaceholder": "Описание видео (ALT)",
     "uploading": "Загрузка видео...",
     "processing": "Обработка видео...",
@@ -193,7 +197,9 @@
       "limitReached": "Достигнут дневной лимит загрузки видео",
       "uploadFailed": "Не удалось загрузить видео",
       "processingFailed": "Ошибка обработки видео",
-      "authFailed": "Ошибка аутентификации загрузки видео"
+      "authFailed": "Ошибка аутентификации загрузки видео",
+      "tooLarge": "Размер видео не должен превышать 300МБ",
+      "tooLong": "Длительность видео не должна превышать 10 минут"
     }
   },
   "profile": {
@@ -372,7 +378,9 @@
     "copyLink": "Копировать ссылку",
     "copyImage": "Копировать изображение",
     "saveImage": "Сохранить изображение",
-    "searchWeb": "Искать в интернете"
+    "searchWeb": "Искать в интернете",
+    "postWithTag": "Опубликовать с этим тегом",
+    "copyTag": "Копировать тег"
   },
   "starterPack": {
     "noStarterPacks": "Нет стартовых наборов",
@@ -433,7 +441,8 @@
     "leaveConfirm": "Покинуть эту беседу?",
     "accept": "Принять",
     "requests": "Запросы на сообщения",
-    "recentRecipients": "Недавние"
+    "recentRecipients": "Недавние",
+    "searchConversations": "Поиск бесед..."
   },
   "draft": {
     "title": "Черновики",
