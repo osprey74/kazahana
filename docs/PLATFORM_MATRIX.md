@@ -1,6 +1,7 @@
 # kazahana Platform Feature Matrix
 
-> **Last updated:** 2026-12-20 (公式 social-app v1.139.1 との乖離確認 — 実装予定として「編集済み表示・編集履歴」「投稿の編集」「通知タブ分割（通知 v2）」「投稿アラート購読（プロフィールのベル）」を追加（Desktop ⬜、iOS / Catalyst / Android ❓）。Desktop では実装しない項目として「知り合いのいいね表示」「モデレーション受信箱」を追加（Desktop N/A、公式 Web 版で確認する方針）。Desktop — 「ハッシュタグメニュー」「引用一覧の並び替え」「投稿を画像として保存・コピー」「動画の長さ 10 分の事前検査」「代名詞表示」「会話一覧の検索」を追加（Desktop ✅、iOS / Catalyst / Android ❓）。「絵文字リアクション」の備考にクイックリアクションの変更を追記)
+> **Last updated:** 2026-12-20 (Android — Desktop v3.6.4 で追加された機能との乖離確認。「ハッシュタグメニュー」「引用一覧の並び替え」「投稿を画像として保存・コピー」「動画の長さ 10 分の事前検査」「代名詞表示」「Web 版プロフィールを開く」「プロフィールリンク」「会話一覧の検索」、および実装予定の「編集済み表示・編集履歴」「投稿の編集」「通知タブ分割」「投稿アラート購読」を Android ❓→⬜（v3.7.1 のソースで未実装を確認）。「知り合いのいいね表示」「モデレーション受信箱」は Desktop に倣い Android ❓→N/A。「絵文字リアクション」の備考に、Android のクイックリアクションが 😢 のままである旨を追記)
+> **Previously:** 2026-12-20 (公式 social-app v1.139.1 との乖離確認 — 実装予定として「編集済み表示・編集履歴」「投稿の編集」「通知タブ分割（通知 v2）」「投稿アラート購読（プロフィールのベル）」を追加（Desktop ⬜、iOS / Catalyst / Android ❓）。Desktop では実装しない項目として「知り合いのいいね表示」「モデレーション受信箱」を追加（Desktop N/A、公式 Web 版で確認する方針）。Desktop — 「ハッシュタグメニュー」「引用一覧の並び替え」「投稿を画像として保存・コピー」「動画の長さ 10 分の事前検査」「代名詞表示」「会話一覧の検索」を追加（Desktop ✅、iOS / Catalyst / Android ❓）。「絵文字リアクション」の備考にクイックリアクションの変更を追記)
 > **Previously:** 2026-11-05 (Desktop — 「プロフィールリンク（`app.bsky.actor.link`）」⬜→✅（表示のみ）。差異サマリーの「Desktop 未実装」から削除。「6. プロフィール」に「Web 版プロフィールを開く（bsky.app）」を追加（Desktop ✅、iOS / Catalyst / Android ❓）)
 > **Previously:** 2026-11-05 (公式 social-app v1.138.0 の「プロフィールリンク（`app.bsky.actor.link`）」を「6. プロフィール」に追加。Desktop ⬜、iOS / Catalyst / Android ❓)
 > **Previously:** 2026-10-26 (iOS/Catalyst v3.9.1・v3.9.2 公開 — 「リストフィード表示」「リプライ」「グループシステムメッセージ表示」「ディープリンク（profile/post/hashtag）」の備考に v3.9.1・v3.9.2 の不具合修正を追記。ステータス変更なし)
@@ -94,11 +95,11 @@
 | Bot 自動化ラベルバッジ | ✅ | ✅ | ✅ | ✅ | |
 | Bluesky 認証マーク（verifiedStatus / trustedVerifierStatus） | ✅ | ✅ | ✅ | ✅ | `app.bsky.actor.defs#verificationState` を読み取り、認証済み / 信頼された認証機関を表示名横にバッジ表示 |
 | VIA（投稿元アプリ）表示 | ✅ | ✅ | ✅ | ✅ | |
-| ハッシュタグメニュー（このタグで投稿 / タグをコピー） | ✅ | ❓ | ❓ | ❓ | 公式 social-app v1.139.1（social-app PR #12637）。Desktop: 投稿本文・プロフィールの自己紹介・DM 内のハッシュタグを右クリックすると、「このタグで投稿」（タグを入れた状態で投稿作成欄を開く）と「タグをコピー」を表示（`ContextMenu.tsx`、`data-hashtag` 属性で判定）。iOS / Catalyst / Android は各リポジトリで要確認 |
+| ハッシュタグメニュー（このタグで投稿 / タグをコピー） | ✅ | ❓ | ⬜ | ❓ | 公式 social-app v1.139.1（social-app PR #12637）。Desktop: 投稿本文・プロフィールの自己紹介・DM 内のハッシュタグを右クリックすると、「このタグで投稿」（タグを入れた状態で投稿作成欄を開く）と「タグをコピー」を表示（`ContextMenu.tsx`、`data-hashtag` 属性で判定）。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（`RichTextContent` はハッシュタグをタップすると検索へ遷移するのみで、タグ専用のメニューなし）。次期リリースで対応予定 |
 | 翻訳ボタン（Google翻訳） | ✅ | ✅ | ✅ | ✅ | |
 | 通知からのポスト表示（画像/動画/リンクカード） | ✅ | ✅ | ✅ | ✅ | |
-| 編集済み表示・編集履歴（`postView.editedAt` / `getPostVersions`） | ⬜ | ❓ | ❓ | ❓ | **実装予定（公式の正式公開後）。** 公式 social-app v1.139.1 ではベータ機能（social-app PR #12551）。編集された投稿に鉛筆アイコンを表示し、`app.bsky.feed.getPostVersions` で編集履歴を表示する。「3. 投稿アクション」の「投稿の編集」と合わせて実装する。iOS / Catalyst / Android は各リポジトリで要確認 |
-| 知り合いのいいね表示（`viewer.knownLikers`） | N/A | ❓ | ❓ | ❓ | 公式ではゲート付き（social-app PR #11595）。**Desktop では実装しない**（2026-12-20 決定。公式 Web 版で確認する）。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 編集済み表示・編集履歴（`postView.editedAt` / `getPostVersions`） | ⬜ | ❓ | ⬜ | ❓ | **実装予定（公式の正式公開後）。** 公式 social-app v1.139.1 ではベータ機能（social-app PR #12551）。編集された投稿に鉛筆アイコンを表示し、`app.bsky.feed.getPostVersions` で編集履歴を表示する。「3. 投稿アクション」の「投稿の編集」と合わせて実装する。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（`editedAt` / `getPostVersions` とも未使用）。Desktop と同じく公式の正式公開後に実装する |
+| 知り合いのいいね表示（`viewer.knownLikers`） | N/A | ❓ | N/A | ❓ | 公式ではゲート付き（social-app PR #11595）。**Desktop では実装しない**（2026-12-20 決定。公式 Web 版で確認する）。iOS / Catalyst は各リポジトリで要確認。**Android でも実装しない**（2026-12-20 決定。Desktop に倣う） |
 
 ---
 
@@ -111,15 +112,15 @@
 | 引用リポスト | ✅ | ✅ | ✅ | ✅ | |
 | リプライ | ✅ | ✅ | ✅ | ✅ | **iOS / Catalyst:** v3.9.1 より前は、返信先が返信のときも返信先の投稿を `reply.root` にしていたため、2 段目以降への返信がスレッドにつながらない不具合あり。返信先の `record.reply.root` を引き継ぐよう修正（Desktop `PostActions.tsx` と同じ方式、v3.9.1 で修正済み。修正前に投稿した返信のレコードは直らない） |
 | 投稿削除 | ✅ | ✅ | ✅ | ✅ | |
-| 投稿の編集（投稿後 5 分以内・1 回） | ⬜ | ❓ | ❓ | ❓ | **実装予定（公式の正式公開後）。** 公式 social-app v1.139.1 ではベータ機能（`post_editing:enable`、social-app PR #12551）。PDS の `putRecord`（`swapRecord` で競合防止）で書き換え、`getPosts` で AppView の受理を確認する方式。条件は投稿から 5 分以内・1 回のみ・アカウント作成から 7 日以上。変更できるのは本文・言語・ALT テキスト・コンテンツ警告の追加のみ。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 投稿の編集（投稿後 5 分以内・1 回） | ⬜ | ❓ | ⬜ | ❓ | **実装予定（公式の正式公開後）。** 公式 social-app v1.139.1 ではベータ機能（`post_editing:enable`、social-app PR #12551）。PDS の `putRecord`（`swapRecord` で競合防止）で書き換え、`getPosts` で AppView の受理を確認する方式。条件は投稿から 5 分以内・1 回のみ・アカウント作成から 7 日以上。変更できるのは本文・言語・ALT テキスト・コンテンツ警告の追加のみ。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装。Desktop と同じく公式の正式公開後に実装する |
 | ブックマーク | ✅ | ✅ | ✅ | ✅ | |
 | スレッドゲート（返信制限） | ✅ | ✅ | ✅ | ✅ | |
 | ポストゲート（引用制限） | ✅ | ✅ | ✅ | ✅ | |
 | 投稿非表示（preferences hiddenPosts） | ✅ | ✅ | ✅ | ✅ | |
 | スレッド通知ミュート | ✅ | ✅ | ✅ | ✅ | |
 | リンクコピー | ✅ | ✅ | ✅ | ✅ | |
-| 引用一覧の並び替え（人気順 / 新着順） | ✅ | ❓ | ❓ | ❓ | 公式 social-app の引用一覧 Top / Latest タブ（social-app PR #11771、公式ではゲート付き）。`app.bsky.feed.getQuotes` の `sort`（`top` = いいね数順 / `latest` = 新着順）。Desktop: 引用一覧モーダルにタブを追加（既定は人気順）、ページをまたいだ重複は先頭を残して除去。iOS / Catalyst / Android は各リポジトリで要確認 |
-| 投稿を画像として保存・コピー | ✅ | ❓ | ❓ | ❓ | 公式 social-app v1.139.0 の「Share a post as an image」（social-app PR #12493）に相当。Desktop: 投稿メニューの「画像として保存」「画像としてコピー」。Canvas で投稿カード（著者・本文・画像/動画サムネイル・リンクカード・引用・日時）を PNG に描画（`src/lib/postImage.ts`）。モデレーションでぼかされるメディアは描画しない。公式の空の背景と Instagram ストーリー連携は対象外。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 引用一覧の並び替え（人気順 / 新着順） | ✅ | ❓ | ⬜ | ❓ | 公式 social-app の引用一覧 Top / Latest タブ（social-app PR #11771、公式ではゲート付き）。`app.bsky.feed.getQuotes` の `sort`（`top` = いいね数順 / `latest` = 新着順）。Desktop: 引用一覧モーダルにタブを追加（既定は人気順）、ページをまたいだ重複は先頭を残して除去。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（`PostRepository.getQuotes` のパラメータは `uri` / `cursor` / `limit` のみ）。次期リリースで対応予定 |
+| 投稿を画像として保存・コピー | ✅ | ❓ | ⬜ | ❓ | 公式 social-app v1.139.0 の「Share a post as an image」（social-app PR #12493）に相当。Desktop: 投稿メニューの「画像として保存」「画像としてコピー」。Canvas で投稿カード（著者・本文・画像/動画サムネイル・リンクカード・引用・日時）を PNG に描画（`src/lib/postImage.ts`）。モデレーションでぼかされるメディアは描画しない。公式の空の背景と Instagram ストーリー連携は対象外。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（投稿メニューに該当項目なし）。次期リリースで対応予定 |
 | 外部ブラウザで開く | ✅ | ✅ | ✅ | ✅ | |
 | 画像・動画の一括保存 | ✅ | ✅ | ✅ | ✅ | ポストの三点メニューから全メディアを端末に保存 |
 
@@ -134,7 +135,7 @@
 | 画像添付(5〜10枚、`app.bsky.embed.gallery` 送信) | ✅ | ✅ | ✅ | ✅ | 5 枚以上選択で自動的に `embed.gallery` 種別へ昇格、≤4 で `embed.images` に降格。alt / aspectRatio 必須付与。Android v3.3.0 / iOS v3.3.0 で対応 |
 | 動画添付 | ✅ | ✅ | ✅ | ✅ | |
 | 動画上限 300MB（Bluesky v1.123 拡張） | ✅ | ✅ | ✅ | ✅ | social-app #10497/#10683 で feature gate 解除。lexicon `video.maxSize` は 100MB のまま（サーバ受容範囲＝トランスコード前提）。iOS は `getUploadLimits` API 連携 + 300MB クライアントガード。Android v3.3.0 / iOS v3.3.0 で対応 |
-| 動画の長さ 10 分の事前検査 | ✅ | ❓ | ❓ | ❓ | 公式の上限 10 分（`VIDEO_MAX_DURATION_MS`、social-app PR #11528 でゲート解除）。Desktop: 動画を選んだ時点でメタデータから長さを読み、10 分超はエラー表示。300MB 超も同様にエラー表示（従来は無言で無視）。WebView が長さを読めない形式はサーバー側の判定に任せる。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 動画の長さ 10 分の事前検査 | ✅ | ❓ | ⬜ | ❓ | 公式の上限 10 分（`VIDEO_MAX_DURATION_MS`、social-app PR #11528 でゲート解除）。Desktop: 動画を選んだ時点でメタデータから長さを読み、10 分超はエラー表示。300MB 超も同様にエラー表示（従来は無言で無視）。WebView が長さを読めない形式はサーバー側の判定に任せる。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点ではサイズ（300MB）のみ検査し、長さは未検査（`ComposeViewModel.addVideo`）。次期リリースで対応予定 |
 | 画像クロップ（オリジナル/正方形/自由） | ✅ | ✅ | ✅ | ✅ | |
 | 画像回転（90度単位） | ✅ | ✅ | ✅ | ✅ | |
 | ALT テキスト入力 | ✅ | ✅ | ✅ | ✅ | |
@@ -172,8 +173,8 @@
 | 通知グルーピング表示（同種アクションまとめ） | ✅ | ✅ | ✅ | ✅ | 「〇〇ほかN人が…」形式・複数アバター表示 |
 | OS ネイティブ通知（バックグラウンド） | ✅ | ✅ | ✅ | ✅ | Desktop: tauri-plugin-notification / iOS: BGAppRefreshTask + UNUserNotificationCenter / Android: WorkManager |
 | 通知ポスト内容プログレッシブ読み込み | ✅ | ✅ | ✅ | ✅ | 10件ずつバッチ分割＋バッチ内via-repost並列解決でUI段階描画 |
-| 通知タブ分割（通知 v2、`getGroupedNotifications`） | ⬜ | ❓ | ❓ | ❓ | **実装予定（API の安定化後）。** 公式 social-app v1.135.0 以降の通知 v2（すべて / 会話 / フォロワー / 投稿アラート等のタブ、social-app PR #11933）。公式が使う `app.bsky.notification.getGroupedNotifications` は lexicon に「UNSTABLE - DO NOT USE THIS ENDPOINT」と明記されているため、この注記が外れてから「投稿アラート購読」と合わせて実装する。それまでは `listNotifications` + クライアント側グルーピングを継続。iOS / Catalyst / Android は各リポジトリで要確認 |
-| 投稿アラート購読（プロフィールのベル、`putActivitySubscription`）と `subscribed-post` 通知 | ⬜ | ❓ | ❓ | ❓ | **実装予定（通知タブ分割と同時）。** 特定アカウントの新規投稿を通知する購読。プロフィールのベルで設定し、通知の「投稿アラート」タブに表示される。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 通知タブ分割（通知 v2、`getGroupedNotifications`） | ⬜ | ❓ | ⬜ | ❓ | **実装予定（API の安定化後）。** 公式 social-app v1.135.0 以降の通知 v2（すべて / 会話 / フォロワー / 投稿アラート等のタブ、social-app PR #11933）。公式が使う `app.bsky.notification.getGroupedNotifications` は lexicon に「UNSTABLE - DO NOT USE THIS ENDPOINT」と明記されているため、この注記が外れてから「投稿アラート購読」と合わせて実装する。それまでは `listNotifications` + クライアント側グルーピングを継続。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（`getGroupedNotifications` 未使用）。Desktop と同じく API の安定化後に実装する |
+| 投稿アラート購読（プロフィールのベル、`putActivitySubscription`）と `subscribed-post` 通知 | ⬜ | ❓ | ⬜ | ❓ | **実装予定（通知タブ分割と同時）。** 特定アカウントの新規投稿を通知する購読。プロフィールのベルで設定し、通知の「投稿アラート」タブに表示される。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（`putActivitySubscription` 未使用）。Desktop と同じく通知タブ分割と同時に実装する |
 
 ---
 
@@ -193,9 +194,9 @@
 | ピン留め投稿表示 | ✅ | ✅ | ✅ | ✅ | |
 | ブックマークタブ（自分のプロフィール） | ✅ | ✅ | ✅ | ✅ | 自分のプロフィールでのみ表示 |
 | プロフィール内検索 | ✅ | ✅ | ✅ | ✅ | |
-| 代名詞表示（`app.bsky.actor.profile` の `pronouns`） | ✅ | ❓ | ❓ | ❓ | 公式 social-app v1.138.0（social-app PR #12334）。Desktop: プロフィールのハンドル横、返信作成欄の返信先、1:1 DM のヘッダーに表示（`src/lib/pronouns.ts`）。互いにブロックしている場合は非表示。**表示のみ**（編集は公式 Web 版で行う方針）。iOS / Catalyst / Android は各リポジトリで要確認 |
-| Web 版プロフィールを開く（bsky.app） | ✅ | ❓ | ❓ | ❓ | Desktop: プロフィールヘッダー右上のボタン（自分・他人とも）で `https://bsky.app/profile/{handle}` を外部ブラウザで開く（`handle.invalid` は DID）。iOS / Catalyst / Android は各リポジトリで要確認 |
-| **プロフィールリンク（`app.bsky.actor.link`）** | ✅ | ❓ | ❓ | ❓ | 公式 social-app v1.138.0 で確認（`src/features/profileLinks`）。プロフィールに外部リンクを最大 10 件表示（タイトル 30 文字まで）。リンクは別レコード `app.bsky.actor.link` に保存され、`getProfile` の `links`（`ProfileLinkView`）で返る。短縮 URL・非 HTTPS・重複は非表示、ラベルでぼかし／非表示になるリンクは表示しない。Ko-fi・GitHub 等の対応サイトは緑のサポートボタンとして表示。自分のプロフィールでの追加・編集・削除、他者のリンクの通報あり。**Desktop は表示のみ対応**（編集は公式 Web 版で行う方針）：自己紹介の下に favicon + タイトル（無ければドメイン名）のピルで表示し、クリックで外部ブラウザ。除外規則とラベル判定は公式と同じ。サポートサイトのロゴは同梱せず favicon に統一（`src/lib/profileLinks.ts` / `ProfileLinks.tsx`）。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 代名詞表示（`app.bsky.actor.profile` の `pronouns`） | ✅ | ❓ | ⬜ | ❓ | 公式 social-app v1.138.0（social-app PR #12334）。Desktop: プロフィールのハンドル横、返信作成欄の返信先、1:1 DM のヘッダーに表示（`src/lib/pronouns.ts`）。互いにブロックしている場合は非表示。**表示のみ**（編集は公式 Web 版で行う方針）。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装。次期リリースで対応予定（Desktop と同じく表示のみ） |
+| Web 版プロフィールを開く（bsky.app） | ✅ | ❓ | ⬜ | ❓ | Desktop: プロフィールヘッダー右上のボタン（自分・他人とも）で `https://bsky.app/profile/{handle}` を外部ブラウザで開く（`handle.invalid` は DID）。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（プロフィールのメニューはリスト追加・ミュート・ブロック・通報のみ）。次期リリースで対応予定 |
+| **プロフィールリンク（`app.bsky.actor.link`）** | ✅ | ❓ | ⬜ | ❓ | 公式 social-app v1.138.0 で確認（`src/features/profileLinks`）。プロフィールに外部リンクを最大 10 件表示（タイトル 30 文字まで）。リンクは別レコード `app.bsky.actor.link` に保存され、`getProfile` の `links`（`ProfileLinkView`）で返る。短縮 URL・非 HTTPS・重複は非表示、ラベルでぼかし／非表示になるリンクは表示しない。Ko-fi・GitHub 等の対応サイトは緑のサポートボタンとして表示。自分のプロフィールでの追加・編集・削除、他者のリンクの通報あり。**Desktop は表示のみ対応**（編集は公式 Web 版で行う方針）：自己紹介の下に favicon + タイトル（無ければドメイン名）のピルで表示し、クリックで外部ブラウザ。除外規則とラベル判定は公式と同じ。サポートサイトのロゴは同梱せず favicon に統一（`src/lib/profileLinks.ts` / `ProfileLinks.tsx`）。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装。次期リリースで対応予定（Desktop と同じく表示のみ） |
 | **プロフィール QR コード生成・共有** | N/A | N/A | ✅ | ✅ | Bluesky v1.124 同梱機能。自分のプロフィールから QR シートを開き `bsky.app/profile/{handle}` を符号化。リンクのコピー / 共有 / QR 画像のギャラリー保存。iOS / Android のみ（Desktop・macOS Catalyst はスコープ外）。HANDOFF_kazahana-profile-qr.md。Android v3.4.0：ZXing で生成、`MediaStore` 保存。iOS v3.4.0：CIFilter.qrCodeGenerator で生成 |
 
 ---
@@ -219,7 +220,7 @@
 | メッセージ送受信 | ✅ | ✅ | ✅ | ✅ | |
 | **チャット内メッセージ返信表示（受信、`replyTo`）** | ✅ | ✅ | ✅ | ✅ | Bluesky social-app v1.125.0（2026-06-17 リリース）対応。`chat.bsky.convo.defs#replyRef` / `messageView.replyTo` 受信 → 返信元バブルプレビュー＋削除済み (`deletedMessageView`) フォールバック表示。返信元タップで元バブルへ平滑スクロール + フラッシュ。Desktop v3.5.0 / iOS v3.5.0 / Android v3.5.0 |
 | **チャット内メッセージ返信送信（`messageInput.replyTo`）** | ✅ | ✅ | ✅ | ✅ | コンテキストメニュー（Android は長押し）から「返信」→ composer 上部に返信先チップ（キャンセル可）→ `sendMessage` で `replyTo: { messageId }` 付与。`ReplyTargetNotFound` をローカライズ表示。Desktop v3.5.0 / iOS v3.5.0 / Android v3.5.0 |
-| 絵文字リアクション | ✅ | ✅ | ✅ | ✅ | Desktop: クイックリアクションは ❤️ 👍 😂 😮 😭 🎉（公式 v1.139.0 の既定変更に合わせ 😢 を 😭 に変更、social-app PR #12565） |
+| 絵文字リアクション | ✅ | ✅ | ✅ | ✅ | Desktop: クイックリアクションは ❤️ 👍 😂 😮 😭 🎉（公式 v1.139.0 の既定変更に合わせ 😢 を 😭 に変更、social-app PR #12565）。**Android:** クイックリアクションは v3.7.1 時点で ❤️ 👍 😂 😮 😢 🎉（😢 のまま）。次期リリースで 😭 に変更予定 |
 | 新規会話作成 | ✅ | ✅ | ✅ | ✅ | |
 | メッセージ削除 | ✅ | ✅ | ✅ | ✅ | |
 | ミュート / 退出 | ✅ | ✅ | ✅ | ✅ | |
@@ -227,7 +228,7 @@
 | URL / ハッシュタグのリンク化 | ✅ | ✅ | ✅ | ✅ | |
 | DM 自動更新（ポーリング） | ✅ | ✅ | ✅ | ✅ | iOS・Android: 15秒 |
 | DM 新規会話作成履歴 | ✅ | ✅ | ✅ | ✅ | |
-| 会話一覧の検索（相手の名前・ハンドル / グループ名） | ✅ | ❓ | ❓ | ❓ | 公式 social-app v1.139.0 のグループ名検索（social-app PR #12469）に相当。Desktop: 会話一覧の上部に検索欄。読み込み済みの会話を絞り込み、検索中は続きのページを最大 10 ページまで自動で読み込む。iOS / Catalyst / Android は各リポジトリで要確認 |
+| 会話一覧の検索（相手の名前・ハンドル / グループ名） | ✅ | ❓ | ⬜ | ❓ | 公式 social-app v1.139.0 のグループ名検索（social-app PR #12469）に相当。Desktop: 会話一覧の上部に検索欄。読み込み済みの会話を絞り込み、検索中は続きのページを最大 10 ページまで自動で読み込む。iOS / Catalyst は各リポジトリで要確認。**Android:** v3.7.1 時点で未実装（`MessagesScreen` に検索欄なし）。次期リリースで対応予定 |
 | **グループ会話表示（`groupConvo` kind）** | ✅ | ✅ | ✅ | ✅ | Bluesky v1.124 グループチャット受信対応。グループ名 + メンバー数 + ロック状態を会話一覧およびスレッドヘッダに表示。Android v3.4.0 / iOS v3.4.0 / Catalyst 同時対応 |
 | **グループシステムメッセージ表示** | ✅ | ✅ | ✅ | ✅ | 全 14 種（addMember / removeMember / memberJoin / memberLeave / lockConvo / unlockConvo / lockConvoPermanently / editGroup / createJoinLink / editJoinLink / enableJoinLink / disableJoinLink ほか）を中央寄せ italic で表示。Android v3.4.0 / iOS v3.4.0。**iOS / Catalyst:** v3.8.1 まで unlockConvo が lockConvo として表示される不具合あり（`…UnlockConvo` が `lockConvo` の末尾一致に先に掛かっていた）。判定順を修正（iOS v3.9.0・Catalyst v3.9.1 で修正済み、kazahana-ios#5） |
 | **グループチャットの送信者表示（名前・アバター）** | ✅ | ✅ | ✅ | ✅ | 他者メッセージを「同一送信者・5 分以内」の連続ブロックにまとめ、先頭吹き出しの上に表示名（なければハンドル→短縮 DID）、末尾吹き出しの左にアバターを表示（公式アプリ準拠）。名前・アバターはタップでプロフィールへ。送信者は `convo.members` に `getConvoMembers` の結果をマージして解決（`convo.members` は部分集合のことがあるため）。同じマップをシステムメッセージの名前解決にも使用し、DID 生表示を解消。1:1 DM は対象外。Desktop v3.6.1。**Android v3.7.0 で対応**（kazahana#22）：`getConvoMembers` を `convo.members` にマージして `ChatUiState.members` に保持し、グループ会話の他者メッセージに送信者名を吹き出し上へ表示（同一送信者の連続投稿は先頭のみ、タップでプロフィールへ）。名前解決は表示名 → ハンドル → 短縮 DID。同じマップをシステムメッセージと返信プレビューにも使用。受け入れ要件の緩和（2026-10-09）により、アバター表示と「同一送信者・5 分以内」の連続ブロック化は Android では見送り。**iOS/Catalyst v3.8.1 で対応**：`ChatThreadViewModel.loadMembers()` で `getConvoMembers` を `convo.members` にマージし、同一送信者の連続投稿の先頭のみ送信者名を表示（タップでプロフィール）。名前解決は表示名 → ハンドル → 短縮 DID。同じリストをシステムメッセージ・返信プレビュー・会話一覧のプレビューにも使用。システムメッセージの参照ユーザー（`systemMessageReferredUser` = DID のみ）を `ChatMember` としてデコードしていたため該当メッセージが破棄されていた不具合も修正。アバター・連続ブロック化は Android と同じく見送り |
@@ -260,7 +261,7 @@
 | 成人向けコンテンツ設定 | ✅ | ✅ | ✅ | ✅ | |
 | 通報機能（投稿/ユーザー） | ✅ | ✅ | ✅ | ✅ | |
 | ミュート / ブロック | ✅ | ✅ | ✅ | ✅ | |
-| モデレーション受信箱（通報の状況・運営からの通知・異議申し立て、`tools.ozone.inbox.*`） | N/A | ❓ | ❓ | ❓ | 公式 social-app v1.136.0 以降（social-app PR #11915）。**Desktop では実装しない**（2026-12-20 決定。公式 Web 版で確認する）。通報の送信は「通報機能」で対応済み。iOS / Catalyst / Android は各リポジトリで要確認 |
+| モデレーション受信箱（通報の状況・運営からの通知・異議申し立て、`tools.ozone.inbox.*`） | N/A | ❓ | N/A | ❓ | 公式 social-app v1.136.0 以降（social-app PR #11915）。**Desktop では実装しない**（2026-12-20 決定。公式 Web 版で確認する）。通報の送信は「通報機能」で対応済み。iOS / Catalyst は各リポジトリで要確認。**Android でも実装しない**（2026-12-20 決定。Desktop に倣う） |
 
 ---
 
@@ -390,6 +391,14 @@
 | 機能 | Android | 備考 |
 |------|:-------:|------|
 | 独自 PDS ログイン（DNS/well-known からの PDS 自動解決） | ⬜ | Desktop v2.7.0 / iOS v3.1.0 で実装。Android は did:plc の DID ドキュメントからの PDS 解決のみ対応（ハンドル解決は bsky.social 固定） |
+| 代名詞表示（`pronouns`） | ⬜ | Desktop v3.6.4 で実装。Android は次期リリースで対応予定（表示のみ） |
+| プロフィールリンク（`app.bsky.actor.link`） | ⬜ | Desktop v3.6.3 で実装。Android は次期リリースで対応予定（表示のみ） |
+| Web 版プロフィールを開く（bsky.app） | ⬜ | Desktop v3.6.3 で実装。Android は次期リリースで対応予定 |
+| ハッシュタグメニュー（このタグで投稿 / タグをコピー） | ⬜ | Desktop v3.6.4 で実装。Android は次期リリースで対応予定（長押しメニュー） |
+| 引用一覧の並び替え（人気順 / 新着順） | ⬜ | Desktop v3.6.4 で実装。Android は `getQuotes` の `sort` 未対応。次期リリースで対応予定 |
+| 投稿を画像として保存・コピー | ⬜ | Desktop v3.6.4 で実装。Android は次期リリースで対応予定 |
+| 動画の長さ 10 分の事前検査 | ⬜ | Desktop v3.6.4 で実装。Android はサイズ（300MB）のみ検査。次期リリースで対応予定 |
+| 会話一覧の検索（相手の名前・ハンドル / グループ名） | ⬜ | Desktop v3.6.4 で実装。Android は次期リリースで対応予定 |
 
 ### Desktop 未実装
 
